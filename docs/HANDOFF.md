@@ -1,6 +1,6 @@
 # Runaway Rails · orchestrator handoff
 
-M1 is playable locally. Read the [playtest](PLAYTEST.md), [plan](PLAN.md) and current issues before starting another milestone. Run `npm ci` and `scripts/accept.sh` with Node 24. The Vite entry point runs the shift. The static study remains at `/assets/brand/north-fork-study.html`.
+M1 and M2 are playable locally. Choose Freight orders for the three-load shift. Read the [playtest](PLAYTEST.md), [plan](PLAN.md) and current issues before starting another milestone. Run `npm ci` and `scripts/accept.sh` with Node 24. The Vite entry point runs the shift. The static study remains at `/assets/brand/north-fork-study.html`.
 
 The dispatch rules live in `src/game/`. The game and study share the local miniature models. Browser measurements in the playtest cover software rendering. Verify frame pacing and touch on actual target devices before adding effects.
 

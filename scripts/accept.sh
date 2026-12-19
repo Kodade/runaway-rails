@@ -7,7 +7,8 @@ npm test
 npm run build
 test -s dist/index.html
 test -s tests/dispatch.test.mjs
-for control in A B east west pause restart sound; do
+test -s tests/freight.test.mjs
+for control in passing freight manifest yards A B east west pause restart sound; do
   grep -q "id=\"$control\"" dist/index.html
 done
 for asset in icons/favicon.svg icons/icon-32.png icons/icon-180.png icons/controls.svg icons/instruments.svg runaway-rails-social.png; do

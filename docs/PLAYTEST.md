@@ -1,8 +1,25 @@
-# North Fork · M1 verification
+# North Fork · verification
 
 Use Node 24, run `npm ci` and `npm run dev`, then open the printed URL. The root page is playable. The separate [study](../assets/brand/north-fork-study.html) is a still reference.
 
-## Browser walkthrough · 2026-12-19
+## Freight orders · M2 · 2026-12-19
+
+On studio, T3 Chromium ran the Vite development build at 1280 × 800 and a 375 × 667 CSS viewport. The playthrough used browser button activation and keyboard events. The automated clicks waited for the visible signal prompts.
+
+1. Select Freight orders. Throw A to Mill and clear 12. Mill rejected the single ● Port car. The mark stayed on the car and the shift failed with no delivery. Retry restored Port on both switches and put focus on A.
+2. From A press Space, Tab twice and Enter. The signal showed Requested while paused. Space resumed the run. At Port the mark disappeared and the count reached 1/3. Clear 12 again with B still on Port.
+3. Wait for the next load. Throw A to Mill and clear 12. Two ▲ marks followed the cars up the diagonal. The six-unit train braked over 2.4 units and fit exactly. Set B to Mill and clear 12 to leave.
+4. Throw A back to Port for the three ● cars and clear 12. The manifest showed 8.1 units, a 3.6-unit braking distance and a siding warning. Set B to Port and clear 12 again. A throw during departure left B locked by 12. After the tail cleared and 12 left the map the shift completed.
+
+5. Switch back to Passing siding. Toggle A and clear both trains. Once both stop, toggle A and B and clear both again. Both trains exited and the original shift completed.
+
+The Studio production build passed both shifts in headless Chrome at 1280 × 800 with keyboard controls and 375 × 667 with emulated taps. Both runs checked wrong-yard failure and retry, departure while paused, the number of visible cargo marks before and after unloading, and rejection of misaligned exits. Enter tested the locked points during departure in both runs.
+
+At phone width the car symbols, yard key, points, signal and manifest fit without scrolling. No physical touch device, screen reader, sound or hardware frame pacing check. Returns and loading take place offscreen. Retry restarts all three orders.
+
+**Automated checks** — Node tests cover both wrong-yard and overlength failures, unloaded state, entry braking positions, exit alignment, rear clearance on adjacent ticks and paused requests replayed at 24, 60 and 144 Hz. The acceptance script also checks built shift controls, yard key and manifest.
+
+## Passing siding · M1 browser walkthrough · 2026-12-19
 
 Vite ran on Air. Tests used the T3 Chromium preview on Studio with SwiftShader software rendering, browser button activation, keyboard input and CSS viewport resizing.
 
