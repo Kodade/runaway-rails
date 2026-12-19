@@ -89,9 +89,6 @@ footer { padding: 12px 0 24px; color: #bacbd9; text-align: center; font-size: 14
   .point small { font-size: 10px }
 }
 
-@media (max-width: 420px) {
-  #restart[aria-label="Retry shift"] svg { display: none }
-}
 
 [hidden] { display: none }
 nav { display: flex; gap: 6px; margin-bottom: 10px }
@@ -117,9 +114,16 @@ nav button[aria-pressed=true] { background: #12615e; border-color: #65e2aa }
 #bulletin:not([hidden]) ~ #report { margin: auto; flex-grow: 2 }
 #washout { border: 2px solid #ff6147; padding: 3px 6px; color: #ffc250 }
 @media (max-width: 850px) {
-  nav button { font-size: 13px; line-height: 1.2; padding: 4px }
+  nav button { min-width: 0; padding: 2px; font-size: clamp(10px, 3.1vw, 13px); line-height: 1.2 }
   #washout { transform: translate(-50%, -50%); font-size: 10px; padding: 1px 3px }
   #bulletin { order: -2; flex-basis: 100% }
   #bulletin b, #warning, #eta { display: inline-block; margin: 0 4px; font-size: 14px }
   #bulletin:not([hidden]) ~ #report { min-height: 76px }
+}
+#route { text-align: center; color: #65e2aa; margin-bottom: 8px }
+#offline { display: block; color: #86d4f6 }
+@media (max-width: 850px) {
+  footer { padding: 8px 0 12px }
+  #route { font-size: 14px }
+  #restart:not([aria-label="Restart shift"]) svg { display: none }
 }
