@@ -17,6 +17,8 @@ scripts/accept.sh
 
 ## Architecture
 
+Use the [design guide](DESIGN.md) and North Fork scene study for visual reference. Derive train positions, routes and switch locks from the simulation.
+
 `index.html` hosts the page. `src/main.ts` owns rendering. Keep rules in `src/game/` with no DOM dependency. Use `tests/` for repeatable input traces.
 
 Store tracks as a graph with measured edge lengths. Track each car along a history of traversed edges. Reserve a block until the last axle clears it. Three.js only presents the dispatcher view.

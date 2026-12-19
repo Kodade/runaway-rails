@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Runaway Rails">
+<rect x="0" y="0" width="120" height="120" fill="#09172A" rx="22"/><g transform="translate(2 2) scale(1.16)"><path d="M8 86V34Q9 4 50 4Q91 4 92 34V86Z" fill="#F0442C" /><path d="M14 34L20 18L45 14V30ZM55 14L80 18L86 34L55 30Z" fill="#09172A" /><path d="M8 43L50 63L92 43V56L50 76L8 56ZM22 79H37L26 97H4ZM63 79H78L96 97H74Z" fill="#FFF0CC" /><circle cx="50" cy="44" r="10" fill="#FFC250" /></g>
+</svg>

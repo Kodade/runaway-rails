@@ -1,3 +1,5 @@
+![Runaway Rails. A red locomotive pulls freight across the trestle at North Fork.](assets/brand/repo-header.png)
+
 # Runaway Rails
 
 Dispatch growing freight trains through busy junctions and keep the whole railroad moving.
@@ -8,6 +10,8 @@ Dispatch growing freight trains through busy junctions and keep the whole railro
 > The starter scene and automated checks are ready. The features below describe upcoming milestones. There is no published build yet.
 
 Two freights approach a single siding. The short train fits. The long one leaves its last car across the points. Decide which driver gets a green signal first.
+
+[Design guide](DESIGN.md) · [North Fork dispatch concept](assets/brand/passing-siding.png) · [Social card](public/runaway-rails-social.png)
 
 ## How a session plays
 
@@ -33,6 +37,8 @@ scripts/accept.sh
 ```
 
 `npm test` runs Node tests, `npm run lint` checks types and `npm run build` writes static files to `dist/`. Use `npm run preview` to inspect that build.
+
+To inspect the separate [Three.js scene study](assets/brand/north-fork-study.js), open `/assets/brand/north-fork-study.html` on the Vite development server. The model shows the passing siding before the dispatch controls are added.
 
 ## First playable build
 
