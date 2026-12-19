@@ -109,8 +109,16 @@ export class Dispatch {
   delivered = 0
   get total() { return orders.length }
 
-  constructor(shift: Shift = 'passing') {
+  constructor(shift: Shift = 'passing', traffic?: 'solo' | 'meet' | 'return') {
     this.shift = shift
+    if (traffic && shift === 'passing') {
+      if (traffic !== 'meet') this.trains[0].cars = 4
+      if (traffic === 'solo') this.trains.pop()
+      if (traffic === 'return') this.trains[1].cars = 3
+      this.notice = traffic === 'solo' ? 'Clear 12 on main twice. Its tail will block the siding.'
+        : traffic === 'meet' ? 'Pass both trains. Only 12 fits the siding.'
+        : 'Return traffic! Now only 47 fits the siding.'
+    }
     if (this.freight) this.loadOrder()
     if (this.emergency) {
       const t = new Train(12)
@@ -177,6 +185,7 @@ export class Dispatch {
       this.result = 'failed'
       this.notice = this.freight
         ? 'Too long for Mill. The tail locks A. Use Port on main for this load.'
+        : t.id === 12 ? '12 needs 8.1 units. Its tail locks A. Retry with 12 on main.'
         : 'Dispatch failed. 47 needs 8.1 units. Its tail locks B on the 6-unit siding. Retry with 12 there.'
       return
     }

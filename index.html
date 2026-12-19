@@ -32,7 +32,9 @@
         <button id="passing" aria-pressed="true">Passing siding</button>
         <button id="freight" aria-pressed="false">Freight orders</button>
         <button id="emergency" aria-pressed="false">Emergency timetable</button>
+        <button id="campaign" aria-pressed="false">Railroad campaign</button>
       </nav>
+      <div id="route" role="status" hidden></div>
       <section id="scene" aria-label="North Fork passing siding">
         <div id="yards" hidden><span>▲ Mill · siding 6</span><span>● Port · main 8.4</span></div>
         <canvas aria-hidden="true"></canvas>
@@ -49,7 +51,7 @@
         <div id="manifest" hidden></div>
       </section>
       <footer><span id="help">Tap a switch to change track. Clear each train once to enter and again to leave.</span>
-        <br>Tab to select · Enter to operate · Space to pause</footer>
+        <br>Tab to select · Enter to operate · Space to pause <span id="offline"></span></footer>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

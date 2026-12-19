@@ -6,14 +6,14 @@ Dispatch growing freight trains through busy junctions and keep the whole railro
 
 **Single-player** · TypeScript · Vite · Three.js · [MIT](LICENSE)
 
-> **Development status — M3**
-> Play Passing siding, Freight orders and Emergency timetable locally. The campaign is planned. There is no published build yet.
+> **Development status — M4**
+> Play Passing siding, Freight orders and Emergency timetable locally, or connect four towns in Railroad campaign. There is no published build yet.
 
 Two freights approach a single siding. The short train fits. The long one leaves its last car across the points. Decide which driver gets a green signal first.
 
 [Design guide](DESIGN.md) · [North Fork dispatch concept](assets/brand/passing-siding.png) · [Social card](public/runaway-rails-social.png)
 
-## Planned progression
+## Progression
 
 1. Read destination plates and switch the next junction before the engine reaches it.
 2. Hold a train at a signal while the tail of another clears the crossing. Deliver freight to matching depots.
@@ -37,6 +37,10 @@ Train 12 returns from the west with one extra car after each trip. Braking is au
 
 **Emergency timetable** — Fog covers North Fork and a washout closes the main. Runaway 12 ignores signals. Set A to siding within five seconds, then keep B on siding as the engine reaches the exit about six seconds later. You can line both in advance. Watch the countdown and keep the route open until the last car clears B.
 
+**Railroad campaign** — Open the line from North Fork through Pine Bend and Red Bluff to Lake Port. Send one long freight, then meet opposing trains, then handle two consecutive pairs. Read the lengths again on the return trip. The short train changes direction. Next opens the following link. Retry starts the current link over, including both pairs on the final link.
+
+Completed links save on this browser and origin. Choose Resume railroad after reloading. Replay keeps your completed route. Unavailable storage allows in-memory play. The game leaves unreadable or unfamiliar records untouched and warns when progress may be temporary.
+
 Tab selects controls, Enter operates them and Space pauses or resumes. Leaving the window pauses play. While paused, change points or stage signals for the first tick after resume. Changing a switch cancels a pending request there. The speaker button mutes clicks and bells.
 
 ## Run the game
@@ -51,6 +55,8 @@ scripts/accept.sh
 ```
 
 `npm test` runs Node tests, `npm run lint` checks types and `npm run build` writes static files to `dist/`. Use `npm run preview` to inspect that build.
+
+**Offline play** — Run `npm run build` and `npm run preview`. Open the root URL on localhost or HTTPS and wait for **Offline ready** before disconnecting. Reload the same address normally. The production worker caches the game and icons. Close all game tabs to let a downloaded update take over. Development mode has no worker.
 
 To inspect the separate [Three.js scene study](assets/brand/north-fork-study.js), open `/assets/brand/north-fork-study.html` on the Vite development server. The model shows the passing siding before the dispatch controls are added.
 

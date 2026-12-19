@@ -2,6 +2,30 @@
 
 Use Node 24, run `npm ci` and `npm run dev`, then open the printed URL. The root page is playable. The separate [study](../assets/brand/north-fork-study.html) is a still reference.
 
+## Railroad campaign · M4 · 2026-12-19
+
+On studio, T3 Chromium ran the Node 24 production preview on separate fresh localhost ports for keyboard and compact play. Run `npm run build`, then `npm run preview -- --port 4328 --strictPort`. Open the root, wait for Offline ready, stop the server and reload normally. Repeat on port 4329 for a fresh save. Both runs reloaded the playable page with the server stopped.
+
+**Keyboard · 1280 × 800**
+
+1. Tab seven times from the page to Railroad campaign, Enter. From A press Enter, Tab twice, Enter. The long train blocked A. Enter on Retry restored both points to main and focused A.
+2. Space, Tab twice, Enter, Space stages 12 and resumes. Wait for Clear to leave and press Enter again. A synthetic window blur during departure paused the shift until Space. Wait for Pine Bend and 1/3, reload offline and select Resume railroad with Tab and Enter.
+3. From A press Enter, Tab twice, Enter, Tab, Enter. Wait until both signals say Clear to leave. Shift+Tab three times to A. Press Enter, Tab, Enter, Tab, Enter, Tab, Enter. Wait for Red Bluff, then Enter on Next.
+4. Repeat step 3 for the first pair. On Return traffic use B instead of A for entry. From A press Tab, Enter, Tab, Enter, Tab, Enter. Repeat the same departure sequence from step 3. Lake Port showed 3/3 and Railroad complete. Tabbing out of the browser controls paused the run and required Space. The build subsequently changed focus to A automatically at the pair change and kept the clock running across pairs.
+
+**Compact · 375 × 667**
+
+1. The preview used synthetic touchstart, touchend and a touch pointer click at each button center, checking hit targets of at least 48 × 48 CSS pixels. Tap Railroad campaign. Tap 12 on main, wait for Clear to leave, tap 12 again, then Next when Pine Bend connects.
+2. Tap A, 12, 47. When both show Clear to leave, tap A, B, 12, 47. Tap Next at Red Bluff. Repeat the same entry and departure for pair one.
+3. For pair two tap B, 12, 47. Wait for both departure prompts, tap A, B, 12, 47. Confirm Lake Port, 3/3 and Replay. Tap Replay, A, 12. After failure tap Retry, Pause, 12, Resume. Switching to Freight orders, Emergency timetable and Passing siding restored the Port manifest, warning at A and two signals respectively. Completion survived replay.
+4. Controls fit without horizontal scrolling. The footer extended six pixels below the viewport, so compact footer padding was reduced afterward.
+
+**Production recheck** — Headless Chrome on Studio used keyboard input at 1280 × 800 and Playwright taps at 375 × 667. After Offline ready, the local servers stopped and the browser contexts went offline. Both runs reloaded through the service worker, failed and retried the first link, resumed at Pine Bend after reload and completed both pairs on the final link. Another offline reload retained 3/3. Both runs then completed Emergency timetable, Freight orders and Passing siding while still offline. The first link fit within 375 × 657 CSS pixels.
+
+**Update check** — A second local worker with a changed page title and matching integrity manifest waited while the original tab stayed open. After the tab closed, the updated page loaded offline. Only the earlier game cache was retired. An unrelated cache and an unreadable campaign record survived, and the game showed the save warning.
+
+**Coverage and gaps** — The Node gate checks campaign transitions, retry, locked links, save versions, denied storage, stale tabs, prior shifts and the generated worker against actual build bytes. Browser input was automated. No physical touchscreen, screen reader, real application switch or hardware performance check. Progress resumes at a link boundary. Both pairs use the North Fork miniature.
+
 ## Emergency timetable · M3 · 2026-12-19
 
 On studio, T3 Chromium ran the Node 24 Vite development build. Browser button activations and keyboard input exercised the following routes.
