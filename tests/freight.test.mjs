@@ -12,7 +12,7 @@ function clear(game, seconds) {
 }
 
 test('a wrong yard leaves the load undelivered and freezes the shift', () => {
-  const game = new Dispatch(true)
+  const game = new Dispatch('freight')
   game.throwPoint('A')
   clear(game, 6)
   assert.equal(game.result, 'failed')
@@ -25,7 +25,7 @@ test('a wrong yard leaves the load undelivered and freezes the shift', () => {
 })
 
 test('each delivery grows the next train and moves the start of actual braking', () => {
-  const game = new Dispatch(true)
+  const game = new Dispatch('freight')
   for (const [i, route] of ['main', 'siding', 'main'].entries()) {
     const [train] = game.trains
     assert.equal(train.cargo, route)
@@ -76,7 +76,7 @@ test('each delivery grows the next train and moves the start of actual braking',
 })
 
 test('third load fouls the siding and leaves its last car across A', () => {
-  const game = new Dispatch(true)
+  const game = new Dispatch('freight')
   clear(game, 6)
   clear(game, 12)
   game.throwPoint('A')
@@ -93,7 +93,7 @@ test('third load fouls the siding and leaves its last car across A', () => {
 })
 
 function replay(fps) {
-  const game = new Dispatch(true)
+  const game = new Dispatch('freight')
   const states = []
   for (let run = 0; run < 3; run++) {
     for (const point of ['A', 'B']) {

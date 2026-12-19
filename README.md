@@ -6,8 +6,8 @@ Dispatch growing freight trains through busy junctions and keep the whole railro
 
 **Single-player** · TypeScript · Vite · Three.js · [MIT](LICENSE)
 
-> **Development status — M2**
-> Play Passing siding and Freight orders locally. Emergencies and the campaign are planned. There is no published build yet.
+> **Development status — M3**
+> Play Passing siding, Freight orders and Emergency timetable locally. The campaign is planned. There is no published build yet.
 
 Two freights approach a single siding. The short train fits. The long one leaves its last car across the points. Decide which driver gets a green signal first.
 
@@ -34,6 +34,8 @@ A miniature tabletop railroad with painted enamel signals. Show the reserved rou
 | 3 × Port | 8.1 | 3.6 | No |
 
 Train 12 returns from the west with one extra car after each trip. Braking is automatic. The longer train slows earlier and keeps the points locked longer. Switching shifts starts a fresh game.
+
+**Emergency timetable** — Fog covers North Fork and a washout closes the main. Runaway 12 ignores signals. Set A to siding within five seconds, then keep B on siding as the engine reaches the exit about six seconds later. You can line both in advance. Watch the countdown and keep the route open until the last car clears B.
 
 Tab selects controls, Enter operates them and Space pauses or resumes. Leaving the window pauses play. While paused, change points or stage signals for the first tick after resume. Changing a switch cancels a pending request there. The speaker button mutes clicks and bells.
 

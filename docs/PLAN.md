@@ -10,6 +10,8 @@ Two freights approach a single siding. The short train fits. The long one leaves
 
 **M2 is playable locally.** Match three loads to Port and Mill. The 120 Hz simulation brakes over a longer distance with each car and checks clearance before crediting a stop.
 
+**M3 is playable locally.** Line the siding at both ends before runaway 12 reaches each switch. Fog obscures scenery while the dispatch desk counts down to the next decision.
+
 ## Delivery order
 
 | ID | Deliverable | Depends on | Done when |
@@ -34,7 +36,7 @@ Save versioned records locally. Verify empty, corrupt and older saves without ov
 
 ## Acceptance
 
-Run `scripts/accept.sh` in CI and locally. M0 checks project integrity. M1 adds dispatch traces and checks the built controls. M2 adds order, braking, growth, clearance and replay tests plus freight controls in the build check.
+Run `scripts/accept.sh` in CI and locally. M0 checks project integrity. M1 adds dispatch traces and checks the built controls. M2 adds order, braking, growth, clearance and replay tests plus freight controls in the build check. M3 adds timed junction decisions, uninterrupted movement, rear clearance, replay and emergency controls.
 
 **M1 regression cases** — Test two trains entering a junction on the same tick, a tail across a switch and a paused route change. Compare equivalent routes under different frame rates.
 

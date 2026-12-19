@@ -1,6 +1,6 @@
 # Runaway Rails
 
-Dispatch growing freight trains through busy junctions and keep the whole railroad moving. North Fork includes M1 Passing siding and M2 Freight orders. Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source.
+Dispatch growing freight trains through busy junctions and keep the whole railroad moving. North Fork includes M1 Passing siding, M2 Freight orders and M3 Emergency timetable. Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source.
 
 ## Local workflow
 
