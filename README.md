@@ -6,14 +6,14 @@ Dispatch growing freight trains through busy junctions and keep the whole railro
 
 **Single-player** · TypeScript · Vite · Three.js · [MIT](LICENSE)
 
-> **Development status — M0**
-> The starter scene and automated checks are ready. The features below describe upcoming milestones. There is no published build yet.
+> **Development status — M1**
+> Dispatch North Fork locally. Freight orders, emergencies and the campaign are planned. There is no published build yet.
 
 Two freights approach a single siding. The short train fits. The long one leaves its last car across the points. Decide which driver gets a green signal first.
 
 [Design guide](DESIGN.md) · [North Fork dispatch concept](assets/brand/passing-siding.png) · [Social card](public/runaway-rails-social.png)
 
-## How a session plays
+## Planned progression
 
 1. Read destination plates and switch the next junction before the engine reaches it.
 2. Hold a train at a signal while the tail of another clears the crossing. Deliver freight to matching depots.
@@ -23,9 +23,11 @@ Two freights approach a single siding. The short train fits. The long one leaves
 
 A miniature tabletop railroad with painted enamel signals. Show the reserved route all the way to the next signal. Pair signal colors with shapes.
 
-**Proposed controls** — Click or tap points and signals. Tab cycles controls, Enter toggles and Space pauses dispatch.
+**Dispatch North Fork** — Click or tap A or B to switch between main and siding. Each train has a signal below the map. Clear it to enter, then line up the opposite switch and clear it again to leave. A lock shows the reserving train until its last car clears. Restart resets the shift immediately.
 
-## Run the scaffold
+Tab selects controls, Enter operates them and Space pauses or resumes. Leaving the window pauses play. While paused, change points or stage signals for the first tick after resume. Changing a switch cancels a pending request there. The speaker button mutes clicks and bells.
+
+## Run the game
 
 Use Node.js 24 LTS and npm. Open the local URL printed by Vite. From the repository root run
 
@@ -42,7 +44,12 @@ To inspect the separate [Three.js scene study](assets/brand/north-fork-study.js)
 
 ## First playable build
 
-Route two opposing trains past one another. Lock occupied points until the last car clears. Allow a failed dispatch to restart.
+| Train | Length | Six-unit siding |
+| --- | ---: | --- |
+| 12 eastbound | 6.0 | Exact fit |
+| 47 westbound | 8.1 | Tail blocks B |
+
+See the [playtest and verification notes](docs/PLAYTEST.md) for repeatable routes and remaining checks.
 
 ## Roadmap
 

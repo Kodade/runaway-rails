@@ -8,9 +8,9 @@ On the poster, the locomotive fills the frame. At the dispatch desk, the last ca
 
 ![Train 12 waits in the passing siding. Train 47 heads west over switch A, which is locked until the rear clears.](assets/brand/passing-siding.png)
 
-The illustration shows a proposed M1 decision at 08:15. M0 is a static track preview. The [Three.js study](assets/brand/north-fork-study.js) renders the miniature scenery and both trains. The HUD is an illustration layered over that render.
+The illustration shows a proposed M1 decision at 08:15. The playable M1 view widens to 28 units so both approaches fit. The [Three.js study](assets/brand/north-fork-study.js) renders the miniature scenery and both trains. The HUD is an illustration layered over that render.
 
-To inspect the model, run `npm ci` and `npm run dev`. Open `/assets/brand/north-fork-study.html` at the local Vite address. This separate view draws one frame using the [track fixture](src/game/siding.ts). The game entry point and production bundle do not load it.
+To inspect the model, run `npm ci` and `npm run dev`. Open `/assets/brand/north-fork-study.html` at the local Vite address. This separate view draws one frame using the [track fixture](src/game/siding.ts). The game shares the miniature models, with independent controls and rendering.
 
 ### Read the scene
 
