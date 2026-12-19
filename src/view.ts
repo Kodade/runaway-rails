@@ -46,6 +46,15 @@ export function makeView(canvas: HTMLCanvasElement, context: WebGL2RenderingCont
   backdrop.texture.colorSpace = T.SRGBColorSpace
   scene.background = backdrop.texture
   const stock: T.Group[][] = miniature(landscape, canvas.clientWidth < 720 ? 512 : 1024).trains
+  // Reuse the teal boxcar on the final freight run.
+  stock[0].push(stock[1][3].clone())
+  const tags = stock[0].slice(1).map(() => {
+    const tag = document.createElement('span')
+    tag.className = 'plate cargo'
+    tag.setAttribute('aria-hidden', 'true')
+    canvas.parentElement!.append(tag)
+    return tag
+  })
   scene.add(...stock.flat())
   for (const child of landscape.children) {
     if (child instanceof T.Light) {
@@ -112,15 +121,26 @@ export function makeView(canvas: HTMLCanvasElement, context: WebGL2RenderingCont
         proposed.add(other[1])
       }
     }
+    plates[1].hidden = game.freight
+    stock[1].forEach(group => { group.visible = !game.freight })
+    tags.forEach((tag, i) => {
+      const t = game.trains[0]
+      tag.hidden = !t.cargo || i >= t.cars - 1 || t.unloaded
+      const symbol = t.cargo === 'main' ? '●' : '▲'
+      if (tag.textContent !== symbol) tag.textContent = symbol
+    })
     game.trains.forEach((t, i) => {
       const route = t.route ?? game.points[t.entry]
       if (t.stage === 'approach' || t.stage === 'entering') selected.add(graph[route][1])
       if (t.stage === 'leaving' || (t.stage === 'waiting' && game.points[t.exit] === route))
         selected.add(t.exit === 'A' ? graph.west : graph.east)
       stock[i].forEach((group, j) => {
+        group.visible = j < t.cars
+        if (!group.visible) return
         const car = t.car(j)
         group.position.set(car.x, 0, -car.north)
         group.rotation.y = car.angle
+        if (j && t.cargo) place(tags[j - 1], car.x, 1.34, car.north)
         if (j === 0) place(plates[i], car.x, 1.18, car.north)
       })
     })

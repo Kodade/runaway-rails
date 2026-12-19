@@ -22,13 +22,18 @@
   <body>
     <main>
       <header>
-        <div><small>Runaway Rails · Shift 01</small><h1>North Fork</h1></div>
+        <div><small id="shift">Runaway Rails · Shift 01</small><h1>North Fork</h1></div>
         <time>08:15:00</time>
         <button id="sound" aria-label="Mute sound"></button>
         <button id="pause">Pause</button>
         <button id="restart" aria-label="Restart shift"></button>
       </header>
+      <nav aria-label="Choose a shift">
+        <button id="passing" aria-pressed="true">Passing siding</button>
+        <button id="freight" aria-pressed="false">Freight orders</button>
+      </nav>
       <section id="scene" aria-label="North Fork passing siding">
+        <div id="yards" hidden><span>▲ Mill · siding 6</span><span>● Port · main 8.4</span></div>
         <canvas aria-hidden="true"></canvas>
         <button class="point" id="A"></button>
         <button class="point" id="B"></button>
@@ -38,8 +43,9 @@
         <button class="signal" id="east"></button>
         <div id="report"><strong id="state">Dispatch North Fork</strong><div role="status" id="message"></div></div>
         <button class="signal" id="west"></button>
+        <div id="manifest" hidden></div>
       </section>
-      <footer>Tap a switch to change track. Clear each train once to enter and again to leave.
+      <footer><span id="help">Tap a switch to change track. Clear each train once to enter and again to leave.</span>
         <br>Tab to select · Enter to operate · Space to pause</footer>
     </main>
     <script type="module" src="/src/main.ts"></script>

@@ -1,4 +1,5 @@
-import { Dispatch } from './game/dispatch.ts'
+import { Dispatch, yards } from './game/dispatch.ts'
+import { capacity } from './game/siding.ts'
 import { makeView } from './view.ts'
 import './style.css'
 
@@ -32,6 +33,23 @@ function tone(hz: number, duration: number) {
 
 function update() {
   const over = game.result !== 'playing'
+  button('passing').setAttribute('aria-pressed', String(!game.freight))
+  button('freight').setAttribute('aria-pressed', String(game.freight))
+  document.getElementById('shift')!.textContent = 'Runaway Rails · Shift ' + (game.freight ? '02' : '01')
+  document.getElementById('yards')!.hidden = !game.freight
+  signals[1].hidden = game.freight
+  const manifest = document.getElementById('manifest')!
+  manifest.hidden = !game.freight
+  const train = game.trains[0]
+  if (train.cargo) {
+    const destination = train.unloaded ? 'empty' : train.cargo === 'main' ? '● Port' : '▲ Mill'
+    manifest.innerHTML = '<b>' + (train.cars - 1) + ' × ' + destination + '</b><br>' +
+      'Brake ' + train.brakeDistance.toFixed(1) + ' units<br>' +
+      (train.length <= capacity ? 'Fits siding' : 'Too long for siding')
+  }
+  document.getElementById('help')!.textContent = game.freight
+    ? 'Match car marks to a yard at A. Set B to the same track to leave. Each return adds a car.'
+    : 'Tap a switch to change track. Clear each train once to enter and again to leave.'
   const label = game.paused ? 'Resume' : 'Pause'
   pause.innerHTML = icon(game.paused ? 'play' : 'pause') + label
   pause.disabled = over
@@ -40,16 +58,16 @@ function update() {
   sound.setAttribute('aria-label', muted ? 'Enable sound' : 'Mute sound')
   restart.innerHTML = icon('restart') + (over ? 'Retry' : '')
   restart.setAttribute('aria-label', over ? 'Retry shift' : 'Restart shift')
-  document.getElementById('state')!.textContent = over ? (game.result === 'won' ? 'Shift complete' : 'Line blocked')
-    : (game.paused ? 'Paused · ' : '') + 'Siding · 6 units'
+  document.getElementById('state')!.textContent = over ? (game.result === 'won' ? 'Shift complete' : 'Shift failed')
+    : (game.paused ? 'Paused · ' : '') + (game.freight ? game.delivered + ' / ' + game.total + ' orders delivered' : 'Siding · 6 units')
   const message = document.getElementById('message')!
   if (message.textContent !== game.notice) message.textContent = game.notice
   for (const p of points) {
     const el = button(p)
     const owner = game.owner(p)
     el.innerHTML = icon(owner ? 'locked' : 'switch', 'instruments') + p +
-      '<small>' + game.points[p] + (owner ? ' · ' + owner.id : '') + '</small>'
-    el.setAttribute('aria-label', 'Switch ' + p + ', ' + game.points[p] + (owner ? ', locked by ' + owner.id : ', change track'))
+      '<small>' + (game.freight ? yards[game.points[p]] : game.points[p]) + (owner ? ' · ' + owner.id : '') + '</small>'
+    el.setAttribute('aria-label', 'Switch ' + p + ', ' + game.points[p] + (game.freight ? ', ' + yards[game.points[p]] : '') + (owner ? ', locked by ' + owner.id : ', change track'))
     el.setAttribute('aria-disabled', String(!!owner || over))
   }
   game.trains.forEach((t, i) => {
@@ -81,13 +99,19 @@ for (const p of points) {
 }
 signals.forEach((el, i) => {
   el.onclick = () => {
-    game.signal(game.trains[i])
+    if (game.trains[i]) game.signal(game.trains[i])
     update()
   }
 })
 sound.onclick = () => { muted = !muted; update() }
 restart.onclick = () => {
-  game = new Dispatch()
+  start(game.freight)
+}
+button('passing').onclick = () => { if (game.freight) start(false) }
+button('freight').onclick = () => { if (!game.freight) start(true) }
+function start(freight: boolean) {
+  game = new Dispatch(freight)
+  clock.textContent = '08:15:00'
   last = performance.now()
   update()
   button('A').focus()

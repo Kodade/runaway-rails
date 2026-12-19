@@ -8,6 +8,8 @@ Two freights approach a single siding. The short train fits. The long one leaves
 
 **M1 is playable locally.** See the [playtest](PLAYTEST.md). Route two opposing trains past one another. Lock occupied points until the last car clears. Allow a failed dispatch to restart. Use simple geometry until the central interaction is convincing. Collect a reproducible playtest before adding content.
 
+**M2 is playable locally.** Match three loads to Port and Mill. The 120 Hz simulation brakes over a longer distance with each car and checks clearance before crediting a stop.
+
 ## Delivery order
 
 | ID | Deliverable | Depends on | Done when |
@@ -32,7 +34,7 @@ Save versioned records locally. Verify empty, corrupt and older saves without ov
 
 ## Acceptance
 
-Run `scripts/accept.sh` in CI and locally. M0 checks project integrity. M1 adds dispatch traces and checks the built controls.
+Run `scripts/accept.sh` in CI and locally. M0 checks project integrity. M1 adds dispatch traces and checks the built controls. M2 adds order, braking, growth, clearance and replay tests plus freight controls in the build check.
 
 **M1 regression cases** — Test two trains entering a junction on the same tick, a tail across a switch and a paused route change. Compare equivalent routes under different frame rates.
 

@@ -6,8 +6,8 @@ Dispatch growing freight trains through busy junctions and keep the whole railro
 
 **Single-player** · TypeScript · Vite · Three.js · [MIT](LICENSE)
 
-> **Development status — M1**
-> Dispatch North Fork locally. Freight orders, emergencies and the campaign are planned. There is no published build yet.
+> **Development status — M2**
+> Play Passing siding and Freight orders locally. Emergencies and the campaign are planned. There is no published build yet.
 
 Two freights approach a single siding. The short train fits. The long one leaves its last car across the points. Decide which driver gets a green signal first.
 
@@ -24,6 +24,16 @@ Two freights approach a single siding. The short train fits. The long one leaves
 A miniature tabletop railroad with painted enamel signals. Show the reserved route all the way to the next signal. Pair signal colors with shapes.
 
 **Dispatch North Fork** — Click or tap A or B to switch between main and siding. Each train has a signal below the map. Clear it to enter, then line up the opposite switch and clear it again to leave. A lock shows the reserving train until its last car clears. Restart resets the shift immediately.
+
+**Freight orders** — Match the marks on Train 12’s cars to ● Port on main or ▲ Mill on the siding. Choose the yard at A, clear 12 to enter, then match B to that track and clear it to leave. Cars unload at the stop. A wrong yard or a blocked turnout ends the shift. Retry starts at the first order.
+
+| Load | Train length | Braking distance | Fits Mill’s six units |
+| --- | ---: | ---: | --- |
+| 1 × Port | 3.9 | 1.2 | Yes |
+| 2 × Mill | 6.0 | 2.4 | Exactly |
+| 3 × Port | 8.1 | 3.6 | No |
+
+Train 12 returns from the west with one extra car after each trip. Braking is automatic. The longer train slows earlier and keeps the points locked longer. Switching shifts starts a fresh game.
 
 Tab selects controls, Enter operates them and Space pauses or resumes. Leaving the window pauses play. While paused, change points or stage signals for the first tick after resume. Changing a switch cancels a pending request there. The speaker button mutes clicks and bells.
 

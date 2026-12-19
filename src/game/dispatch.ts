@@ -5,6 +5,8 @@ export type NumberPlate = 12 | 47
 type Stage = 'approach' | 'entering' | 'waiting' | 'leaving' | 'done'
 const step = 1 / 120
 const speed = 2.4
+export const yards = { main: 'Port', siding: 'Mill' } as const
+const orders: Route[] = ['main', 'siding', 'main']
 const epsilon = 1e-8
 
 export class Train {
@@ -12,7 +14,12 @@ export class Train {
   entry: Switch
   exit: Switch
   cars: number
-  length: number
+  cargo?: Route
+  braking = false
+  unloaded = false
+
+  get length() { return consistLength(this.cars) }
+  get brakeDistance() { return this.cargo ? (this.cars - 1) * 1.2 : 0 }
   history: Edge[]
   front: number
   target: number
@@ -20,12 +27,15 @@ export class Train {
   stage: Stage = 'approach'
   requested = false
 
-  constructor(id: NumberPlate) {
+  constructor(id: NumberPlate, order?: number) {
     this.id = id
     this.entry = id === 12 ? 'A' : 'B'
     this.exit = id === 12 ? 'B' : 'A'
     this.cars = id === 12 ? 3 : 4
-    this.length = consistLength(this.cars)
+    if (order !== undefined) {
+      this.cars = order + 2
+      this.cargo = orders[order]
+    }
     this.history = [id === 12 ? graph.west : reverse(graph.east)]
     this.front = this.target = this.history[0].length - 0.5
   }
@@ -57,6 +67,22 @@ export class Train {
     return this.id === 12 ? [b, graph.east] : [reverse(a), reverse(graph.west)]
   }
 
+  // Integrate constant deceleration from cruise speed to rest at the signal.
+  move() {
+    const remaining = this.target - this.front
+    const distance = this.stage === 'entering' ? this.brakeDistance : 0
+    const travel = speed * step
+    if (!distance || remaining >= distance + travel) {
+      this.front = Math.min(this.target, this.front + travel)
+      return
+    }
+    this.braking = true
+    // v² = 2ad. On the first braking tick, spend any cruise portion first.
+    const fraction = Math.sqrt(Math.min(1, remaining / distance))
+    const brakingTravel = travel - Math.max(0, remaining - distance)
+    this.front = this.target - distance * Math.max(0, fraction - brakingTravel / (2 * distance)) ** 2
+  }
+
   depart(route: Route, path: Edge[]) {
     this.route = route
     this.history.push(...path)
@@ -73,6 +99,51 @@ export class Dispatch {
   notice = 'Pass both trains. Choose a track at A and B, then clear a signal.'
   ticks = 0
   private remainder = 0
+
+  freight: boolean
+  delivered = 0
+  get total() { return orders.length }
+
+  constructor(freight = false) {
+    this.freight = freight
+    if (freight) this.loadOrder()
+  }
+
+  private loadOrder() {
+    const t = new Train(12, this.delivered)
+    this.trains = [t]
+    this.notice = (this.delivered ? 'One car added. ' : '') +
+      'Set A for ' + yards[t.cargo!] + ', then clear 12 to enter.'
+  }
+
+  private arrive(t: Train) {
+    t.braking = false
+    t.stage = t.stage === 'entering' ? 'waiting' : 'done'
+    if (t.stage === 'done') {
+      if (this.freight && this.delivered < this.total) this.loadOrder()
+      else this.notice = t.id + ' clear of North Fork.'
+      return
+    }
+    if (t.holds(t.entry)) {
+      this.result = 'failed'
+      this.notice = this.freight
+        ? 'Too long for Mill. The tail locks A. Use Port on main for this load.'
+        : 'Dispatch failed. 47 needs 8.1 units. Its tail locks B on the 6-unit siding. Retry with 12 there.'
+      return
+    }
+    if (t.cargo && t.route !== t.cargo) {
+      this.result = 'failed'
+      this.notice = 'Wrong yard. ' + yards[t.route!] + ' cannot unload ' + yards[t.cargo] + ' cars. Retry the shift.'
+      return
+    }
+    if (t.cargo) {
+      t.unloaded = true
+      this.delivered++
+    }
+    this.notice = t.cargo
+      ? yards[t.cargo] + ' unloaded. Set B for ' + yards[t.cargo] + ' and clear 12 to leave.'
+      : t.id + ' waiting. Set ' + t.exit + ' to ' + t.route + ' for departure.'
+  }
 
   owner(block: Edge['block']) {
     return this.trains.find(t => t.holds(block))
@@ -106,7 +177,7 @@ export class Dispatch {
       t.requested = false
       const route = this.points[t.point]
       if (t.route && t.route !== route) {
-        messages.push(t.id + ' held. Set ' + t.exit + ' to ' + t.route + '.')
+        messages.push(t.id + ' held. Set ' + t.exit + ' to ' + (this.freight ? yards[t.route] : t.route) + '.')
         continue
       }
       const path = t.path(route)
@@ -140,20 +211,17 @@ export class Dispatch {
       for (const t of this.trains) {
         if (!t.moving) continue
         const held = t.holds(t.point)
-        t.front = Math.min(t.target, t.front + speed * step)
+        const braking = t.braking
+        t.move()
+        if (!braking && t.braking) this.notice = '12 braking over ' + t.brakeDistance.toFixed(1) + ' units.'
         if (held && !t.holds(t.point)) this.notice = t.point + ' is free. ' + t.id + ' has cleared the points.'
         if (t.front < t.target - epsilon) continue
         t.front = t.target
-        t.stage = t.stage === 'entering' ? 'waiting' : 'done'
-        this.notice = t.id + (t.stage === 'done' ? ' clear of North Fork.' : ' waiting. Set ' + t.exit + ' to ' + t.route + ' for departure.')
-        if (t.stage === 'waiting' && t.holds(t.entry)) {
-          this.result = 'failed'
-          this.notice = 'Dispatch failed. 47 needs 8.1 units. Its tail locks B on the 6-unit siding. Retry with 12 there.'
-        }
+        this.arrive(t)
       }
       if (this.trains.every(t => t.stage === 'done')) {
         this.result = 'won'
-        this.notice = 'Shift complete! Both trains safely past North Fork.'
+        this.notice = this.freight ? 'All freight delivered. Train 12 clear of North Fork!' : 'Shift complete! Both trains safely past North Fork.'
       }
     }
   }
