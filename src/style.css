@@ -1,12 +1,94 @@
+* { box-sizing: border-box }
 body {
   margin: 0;
-  background: #101820;
-  color: #faf5ed;
-  font: 1rem/1.5 system-ui, sans-serif;
+  background: #061221;
+  color: #fff0cc;
+  font: 600 16px/1.45 system-ui, sans-serif;
 }
-main { width: min(92%, 48rem); margin: 5vh auto; }
-h1 { margin: .6rem 0; font-size: clamp(2rem, 8vw, 4rem); line-height: 1.1; }
-small { text-transform: uppercase; letter-spacing: .12em; color: #fdd897; }
-figure { margin: 2rem 0; }
-canvas { display: block; width: 100%; height: auto; }
-figcaption { margin-top: 1rem; color: #c5d3dc; }
+main { width: min(1200px, 100% - 64px); margin: 0 auto }
+header, button, #desk { display: flex; align-items: center; gap: 10px }
+header { padding: 18px 0 }
+small, #state { display: block; text-transform: uppercase; letter-spacing: .06em; color: #ffc250 }
+h1 { margin: 0; font: 900 clamp(26px, 4vw, 48px)/1.05 system-ui; letter-spacing: -.045em }
+time { margin-left: auto; font: bold 18px monospace; font-variant-numeric: tabular-nums }
+button {
+  cursor: pointer;
+  min-width: 48px;
+  min-height: 48px;
+  justify-content: center;
+  border: 1px solid #456078;
+  border-radius: 10px;
+  background: #132c43;
+  color: inherit;
+  font: inherit;
+  touch-action: manipulation;
+}
+button:hover { background: #21425b }
+button:focus-visible { outline: 3px solid #86d4f6; outline-offset: 3px; box-shadow: 0 0 0 4px #09172a }
+button[aria-disabled=true] { cursor: default }
+svg { width: 24px; height: 24px }
+#scene { position: relative; overflow: hidden; border-radius: 16px; background: #12615e }
+canvas { display: block; width: 100%; aspect-ratio: 2.4; height: auto }
+.point, .plate { position: absolute; background: #09172a; color: #fff0cc }
+.point {
+  transform: translate(-50%, 24px);
+  border: 2px solid currentColor;
+  display: grid;
+  grid-template-columns: auto auto;
+  font-size: 20px;
+  gap: 0 4px;
+  line-height: 1.15;
+  min-width: 96px;
+  padding: 5px;
+}
+.point::before { content: ''; position: absolute; bottom: 100%; left: 50%; height: 18px; border-left: 3px solid #09172a }
+.point small { grid-column: span 2; font-size: 12px; color: inherit }
+.point[aria-disabled=true] { color: #ffc250 }
+.plate { white-space: nowrap; transform: translate(-50%, -50%); padding: 0 4px; font: bold 13px monospace; border-radius: 4px; pointer-events: none }
+#red { border-bottom: 3px solid #f0442c }
+#blue { border-bottom: 3px solid #86d4f6 }
+#desk { justify-content: space-between; padding: 16px 0 }
+#report { text-align: center; max-width: 460px; flex: 1 }
+#state { margin-bottom: 4px }
+.signal { flex: 0 0 25%; padding: 12px; text-align: left; gap: 16px }
+.signal b { font-size: clamp(19px, 2.1vw, 30px); text-transform: uppercase }
+.signal small { color: #c5d7e4; margin-bottom: 4px }
+.lamps { display: grid; gap: 5px; background: #061221; border-radius: 22px; padding: 6px }
+.lamps::before, .lamps::after {
+  display: grid; place-items: center; border-radius: 50%; width: 24px; height: 24px;
+  background: #304359; content: ''; font: 900 22px/1 system-ui; color: #09172a;
+}
+.signal:not(.clear) .lamps::before { content: '−'; background: #ff6147 }
+.clear .lamps::after { content: '›'; background: #65e2aa }
+.clear b { color: #65e2aa }
+footer { padding: 12px 0 24px; color: #bacbd9; text-align: center; font-size: 14px; border-top: 1px solid #294058 }
+@media (max-width: 850px) {
+  main { width: calc(100% - 32px) }
+  header { gap: 4px; padding: 12px 0 }
+  header small { font-size: 10px; max-width: 116px }
+  header div { margin-right: auto }
+  time { display: none }
+  #pause svg { display: none }
+  #desk { flex-wrap: wrap; gap: 10px; padding: 10px 0 }
+  #report { order: -1; flex-basis: 100%; max-width: none; min-height: 92px }
+  .signal { flex: 1; padding: 8px 3px; gap: 6px; font-size: 14px }
+  .signal b { font-size: 16px }
+  .signal small { font-size: 10px }
+  .lamps { padding: 4px }
+  canvas { aspect-ratio: 1.75 }
+  .plate { font-size: 10px; transform: translate(-50%, calc(-100% - 7px)) }
+  .point { min-width: 82px; transform: translate(-50%, 16px) }
+  .point::before { height: 12px }
+}
+@media (max-width: 380px) {
+  header small { display: none }
+  h1 { font-size: 22px }
+  .signal b { font-size: 14px }
+  .signal small { letter-spacing: 0 }
+  .point { min-width: 74px; font-size: 16px }
+  .point small { font-size: 10px }
+}
+
+@media (max-width: 420px) {
+  #restart[aria-label="Retry shift"] svg { display: none }
+}

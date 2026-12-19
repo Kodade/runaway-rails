@@ -21,13 +21,26 @@
   </head>
   <body>
     <main>
-      <small>Ködade Arcade / M0</small>
-      <h1>Runaway Rails</h1>
-      <p>Dispatch growing freight trains through busy junctions and keep the whole railroad moving.</p>
-      <figure>
-        <div id="scene" role="img" aria-label="North Fork · Passing siding"></div>
-        <figcaption>North Fork · Passing siding · Static preview</figcaption>
-      </figure>
+      <header>
+        <div><small>Runaway Rails · Shift 01</small><h1>North Fork</h1></div>
+        <time>08:15:00</time>
+        <button id="sound" aria-label="Mute sound"></button>
+        <button id="pause">Pause</button>
+        <button id="restart" aria-label="Restart shift"></button>
+      </header>
+      <section id="scene" aria-label="North Fork passing siding">
+        <canvas aria-hidden="true"></canvas>
+        <button class="point" id="A"></button>
+        <button class="point" id="B"></button>
+        <span id="red" class="plate">12 →</span><span id="blue" class="plate">← 47</span>
+      </section>
+      <section id="desk" aria-label="Dispatch North Fork">
+        <button class="signal" id="east"></button>
+        <div id="report"><strong id="state">Dispatch North Fork</strong><div role="status" id="message"></div></div>
+        <button class="signal" id="west"></button>
+      </section>
+      <footer>Tap a switch to change track. Clear each train once to enter and again to leave.
+        <br>Tab to select · Enter to operate · Space to pause</footer>
     </main>
     <script type="module" src="/src/main.ts"></script>
   </body>

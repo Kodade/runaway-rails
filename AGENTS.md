@@ -1,6 +1,6 @@
 # Runaway Rails
 
-Dispatch growing freight trains through busy junctions and keep the whole railroad moving. M0 is the runnable scaffold. Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source.
+Dispatch growing freight trains through busy junctions and keep the whole railroad moving. M1 is the playable North Fork passing siding. Start with [the handoff](docs/HANDOFF.md) and verify the [milestone plan](docs/PLAN.md) against current issues and source.
 
 ## Local workflow
 

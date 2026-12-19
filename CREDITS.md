@@ -1,6 +1,6 @@
 # Credits
 
-The starter scene uses original geometry and system or built-in fonts. No external art, music or sound packs are included.
+The game and study share [original geometry](src/miniature.js) and use system or built-in fonts. The game synthesizes its click and bell with Web Audio. No external art, music or sound packs are included.
 
 The [control symbols](public/icons/controls.svg) come from [Orbital Salvage](https://github.com/Kodade/orbital-salvage/blob/1636334/public/icons/controls.svg), © 2026 ContractorKeith, under the [MIT license](LICENSE). The locomotive, wordmark, travel poster, [Three.js study](assets/brand/north-fork-study.js), dispatch layout and [railway symbols](public/icons/instruments.svg) were created for Runaway Rails. The artwork uses Barlow Condensed, Barlow and IBM Plex Mono. No font files are bundled.
 
