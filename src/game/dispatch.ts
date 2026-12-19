@@ -5,6 +5,8 @@ export type NumberPlate = 12 | 47
 type Stage = 'approach' | 'entering' | 'waiting' | 'leaving' | 'done'
 const step = 1 / 120
 const speed = 2.4
+const runawaySpeed = 1.5
+export type Shift = 'passing' | 'freight' | 'emergency'
 export const yards = { main: 'Port', siding: 'Mill' } as const
 const orders: Route[] = ['main', 'siding', 'main']
 const epsilon = 1e-8
@@ -15,6 +17,7 @@ export class Train {
   exit: Switch
   cars: number
   cargo?: Route
+  runaway = false
   braking = false
   unloaded = false
 
@@ -40,7 +43,7 @@ export class Train {
     this.front = this.target = this.history[0].length - 0.5
   }
 
-  get moving() { return this.stage === 'entering' || this.stage === 'leaving' }
+  get moving() { return (this.runaway && this.stage === 'approach') || this.stage === 'entering' || this.stage === 'leaving' }
   get point() { return this.stage === 'approach' || this.stage === 'entering' ? this.entry : this.exit }
 
   // Reserve ahead to the signal. Release each traversed block independently at the rear face.
@@ -100,13 +103,59 @@ export class Dispatch {
   ticks = 0
   private remainder = 0
 
-  freight: boolean
+  readonly shift: Shift
+  get freight() { return this.shift === 'freight' }
+  get emergency() { return this.shift === 'emergency' }
   delivered = 0
   get total() { return orders.length }
 
-  constructor(freight = false) {
-    this.freight = freight
-    if (freight) this.loadOrder()
+  constructor(shift: Shift = 'passing') {
+    this.shift = shift
+    if (this.freight) this.loadOrder()
+    if (this.emergency) {
+      const t = new Train(12)
+      this.trains = [t]
+      t.runaway = true
+      t.target = graph.west.length
+      t.front = t.target - 5 * runawaySpeed
+      this.notice = 'Runaway 12 ignores signals. Main washed out. Set A to siding!'
+    }
+  }
+
+  get washout(): Route | undefined { return this.emergency ? 'main' : undefined }
+
+  get warning() {
+    const t = this.trains[0]
+    if (!this.emergency || this.result !== 'playing' || t.stage === 'leaving') return
+    const point = t.stage === 'approach' ? t.entry : t.exit
+    const seconds = Math.ceil((t.target - t.front - epsilon) / runawaySpeed)
+    return { point, seconds, aligned: this.points[point] === 'siding' }
+  }
+
+  // Only commit the next leg at its points. Carry any fractional tick across the joint.
+  private runAway(t: Train) {
+    t.front += runawaySpeed * step
+    if (t.stage === 'leaving') {
+      if (t.holds(t.exit)) return
+      t.stage = 'done'
+      this.result = 'won'
+      this.notice = 'Runaway 12 safely past the washout. All cars clear!'
+      return
+    }
+    if (t.front < t.target - epsilon) return
+    const point = t.stage === 'approach' ? t.entry : t.exit
+    if (this.points[point] === this.washout) {
+      t.front = t.target
+      this.result = 'failed'
+      this.notice = point === 'A'
+        ? 'A sent 12 toward the washout. Retry with A on siding.'
+        : 'B blocked the exit. Retry with both switches on siding.'
+      return
+    }
+    t.depart('siding', t.path('siding'))
+    this.notice = point === 'A'
+      ? '12 on siding. B must be on siding when the engine reaches the exit.'
+      : '12 through B. Wait for the last car to clear.'
   }
 
   private loadOrder() {
@@ -164,7 +213,7 @@ export class Dispatch {
   }
 
   signal(t: Train) {
-    if (this.result !== 'playing' || t.stage === 'done' || t.moving) return
+    if (this.emergency || this.result !== 'playing' || t.stage === 'done' || t.moving) return
     t.requested = !t.requested
     this.notice = t.id + (t.requested ? ' requested via ' + this.points[t.point] : ' held') + '.'
   }
@@ -207,6 +256,10 @@ export class Dispatch {
     while (this.remainder + epsilon >= step && this.result === 'playing') {
       this.remainder -= step
       this.ticks++
+      if (this.emergency) {
+        this.runAway(this.trains[0])
+        continue
+      }
       if (this.trains.some(t => t.requested)) this.resolve()
       for (const t of this.trains) {
         if (!t.moving) continue

@@ -2,6 +2,21 @@
 
 Use Node 24, run `npm ci` and `npm run dev`, then open the printed URL. The root page is playable. The separate [study](../assets/brand/north-fork-study.html) is a still reference.
 
+## Emergency timetable · M3 · 2026-12-19
+
+On studio, T3 Chromium ran the Node 24 Vite development build. Browser button activations and keyboard input exercised the following routes.
+
+1. At 1280 × 800 select Emergency timetable and leave both switches on main. The warning starts at five seconds. At 08:15:05 the shift failed at A with a washout explanation and Retry.
+2. Activate Retry. Focus returned to A. Press Enter to line the siding, Space to pause and Space to resume. Dispatch a synthetic window blur. Resume appeared and the countdown paused. Press Space again. A locked under 12 and the warning moved to B. Leave B on main. At 375 × 667 the exit failure identified B and offered Retry.
+3. At 375 × 667 start Emergency timetable with focus on A. Press Space, Enter, Tab, Enter, Space to line both switches while paused and resume. The train ran through without signal input and the shift completed after its rear cleared B. Both switch targets measured 74 × 49.5 CSS pixels. The page fit without scrolling.
+4. Check the earlier shifts at compact width. In Freight orders choose Mill at A and clear 12. Mill rejected the Port car. In Passing siding throw A, clear both trains, wait for both departure prompts, throw A and B and clear both again. Both trains passed. The emergency bulletin and washout were hidden.
+
+**Automated checks** — The 120 Hz traces cover ignored signals, both missed deadlines, last-tick throws, pause, continuous travel across the diagonal, rear locks and matching car positions and warnings at 24, 60 and 144 Hz. A is due at tick 600 and B at tick 1307. The timer rounds remaining seconds up.
+
+Production Chrome on Studio repeated both missed junctions, Retry and the safe route at 1280 × 800 with keyboard controls and 375 × 667 with emulated taps. Both runs confirmed the countdown stayed fixed while paused. Enter tested the occupied switches at A and B. The shift completed after the rear cleared B.
+
+**Gaps** — No physical touch, application switching, screen reader, audio, hardware frame pacing or device-level fog contrast check. The washout closes the main at the route decision. There is no crash animation.
+
 ## Freight orders · M2 · 2026-12-19
 
 On studio, T3 Chromium ran the Vite development build at 1280 × 800 and a 375 × 667 CSS viewport. The playthrough used browser button activation and keyboard events. The automated clicks waited for the visible signal prompts.

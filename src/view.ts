@@ -92,6 +92,12 @@ export function makeView(canvas: HTMLCanvasElement, context: WebGL2RenderingCont
     el.style.left = (1 + projection.x) * 50 + '%'
     el.style.top = (1 - projection.y) * 50 + '%'
   }
+  const fog = new T.Fog(0xb6cdd7, 22, 36)
+  function cacheLandscape() {
+    renderer.setRenderTarget(backdrop)
+    renderer.render(landscape, camera)
+    renderer.setRenderTarget(null)
+  }
   function resize() {
     const { clientWidth: w, clientHeight: h } = canvas
     renderer.setPixelRatio(Math.min(devicePixelRatio, w < 720 ? 1.25 : 1.5, 1800 / w))
@@ -101,14 +107,17 @@ export function makeView(canvas: HTMLCanvasElement, context: WebGL2RenderingCont
     camera.updateProjectionMatrix()
     camera.updateMatrixWorld()
     backdrop.setSize(canvas.width, canvas.height)
-    renderer.setRenderTarget(backdrop)
-    renderer.render(landscape, camera)
-    renderer.setRenderTarget(null)
+    cacheLandscape()
+    place(document.getElementById('washout')!, 0, 0.25, 0)
     place(document.getElementById('A')!, track[1][0], 0.26, 0)
     place(document.getElementById('B')!, track[2][0], 0.26, 0)
   }
 
   function draw(game: Dispatch) {
+    if (!!landscape.fog !== game.emergency) {
+      landscape.fog = game.emergency ? fog : null
+      cacheLandscape()
+    }
     const selected = new Set<Edge>()
     const proposed = new Set<Edge>()
     for (const point of ['A', 'B'] as const) {
@@ -121,8 +130,8 @@ export function makeView(canvas: HTMLCanvasElement, context: WebGL2RenderingCont
         proposed.add(other[1])
       }
     }
-    plates[1].hidden = game.freight
-    stock[1].forEach(group => { group.visible = !game.freight })
+    plates[1].hidden = game.trains.length === 1
+    stock[1].forEach(group => { group.visible = game.trains.length > 1 })
     tags.forEach((tag, i) => {
       const t = game.trains[0]
       tag.hidden = !t.cargo || i >= t.cars - 1 || t.unloaded
@@ -141,12 +150,16 @@ export function makeView(canvas: HTMLCanvasElement, context: WebGL2RenderingCont
         group.position.set(car.x, 0, -car.north)
         group.rotation.y = car.angle
         if (j && t.cargo) place(tags[j - 1], car.x, 1.34, car.north)
-        if (j === 0) place(plates[i], car.x, 1.18, car.north)
+        if (j === 0) {
+          place(plates[i], car.x, 1.18, car.north)
+          if (game.emergency) plates[i].style.left = 'max(22px, ' + plates[i].style.left + ')'
+        }
       })
     })
     for (const mark of marks) {
-      mark.line.visible = selected.has(mark.edge)
-      mark.preview.visible = proposed.has(mark.edge) && !mark.line.visible
+      const closed = game.washout && graph[game.washout].includes(mark.edge)
+      mark.line.visible = !closed && selected.has(mark.edge)
+      mark.preview.visible = !closed && proposed.has(mark.edge) && !mark.line.visible
     }
     renderer.render(scene, camera)
   }
