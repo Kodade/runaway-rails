@@ -2,4 +2,59 @@
 
 Dispatch growing freight trains through busy junctions and keep the whole railroad moving.
 
-MIT · Initial scaffold
+**Single-player** · TypeScript · Vite · Three.js · [MIT](LICENSE)
+
+> **Development status — M0**
+> The starter scene and automated checks are ready. The features below describe upcoming milestones. There is no published build yet.
+
+Two freights approach a single siding. The short train fits. The long one leaves its last car across the points. Decide which driver gets a green signal first.
+
+## How a session plays
+
+1. Read destination plates and switch the next junction before the engine reaches it.
+2. Hold a train at a signal while the tail of another clears the crossing. Deliver freight to matching depots.
+3. Add cars and service towns as traffic grows. Handle washed-out track and a runaway engine without blocking the network.
+
+## Feel and controls
+
+A miniature tabletop railroad with painted enamel signals. Show the reserved route all the way to the next signal. Pair signal colors with shapes.
+
+**Proposed controls** — Click or tap points and signals. Tab cycles controls, Enter toggles and Space pauses dispatch.
+
+## Run the scaffold
+
+Use Node.js 24 LTS and npm. Open the local URL printed by Vite. From the repository root run
+
+```sh
+npm ci
+npm run dev
+# In another terminal
+scripts/accept.sh
+```
+
+`npm test` runs Node tests, `npm run lint` checks types and `npm run build` writes static files to `dist/`. Use `npm run preview` to inspect that build.
+
+## First playable build
+
+Route two opposing trains past one another. Lock occupied points until the last car clears. Allow a failed dispatch to restart.
+
+## Roadmap
+
+- **M1** · Passing siding
+- **M2** · Freight orders
+- **M3** · Emergency timetable
+- **M4** · Railroad campaign
+
+See the [build plan](docs/PLAN.md) for dependencies, the [issue tracker](https://github.com/Kodade/runaway-rails/issues) for active work and the [orchestrator handoff](docs/HANDOFF.md) to start development.
+
+## Technical direction
+
+Store tracks as a graph with measured edge lengths. Track each car along a history of traversed edges. Reserve a block until the last axle clears it. Three.js only presents the dispatcher view.
+
+Planned browser home — `rails.kodade.com`. Serve a static build and cache local assets for offline play. Keep saves and records on the player's device. No sign-in, multiplayer, telemetry or game server. Bundle runtime resources locally.
+
+## Contributing and license
+
+Read [AGENTS.md](AGENTS.md) for the project layout and checks. Include a repeatable test and describe the playtest in each gameplay PR.
+
+Original project code and assets use the [MIT license](LICENSE). Use original designs, sounds and names. Document imported material, sources and redistribution terms in [credits](CREDITS.md).
